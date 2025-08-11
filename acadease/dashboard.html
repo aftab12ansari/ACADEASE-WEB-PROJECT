@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ACADEASE</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary-bg: #1a1a1a;
+            --secondary-bg: #2d2d2d;
+            --accent-color: #3498db;
+            --text-color: #ffffff;
+            --hover-color: #3d3d3d;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .dashboard-bar {
+            background: var(--secondary-bg);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-picture {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--hover-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .profile-picture:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-picture .placeholder {
+            font-size: 24px;
+            color: var(--text-color);
+        }
+
+        .dashboard-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 15px;
+            background: var(--hover-color);
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .dashboard-menu {
+            display: flex;
+            gap: 15px;
+        }
+
+        .dashboard-menu a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-menu a:hover {
+            background: var(--hover-color);
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            margin-top: 80px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+
+        .content-section {
+            background: var(--secondary-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .content-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .student-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .detail-item {
+            padding: 15px;
+            background: var(--hover-color);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .detail-item h4 {
+            margin: 0;
+            color: var(--accent-color);
+        }
+
+        .detail-item p {
+            margin: 5px 0 0;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .recent-pdfs {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background: var(--secondary-bg);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transform: translateY(100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .recent-pdfs:hover {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .pdf-card {
+            background: var(--hover-color);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .pdf-card:hover {
+            transform: translateX(5px);
+        }
+
+        .pdf-icon {
+            font-size: 24px;
+            color: #e74c3c;
+        }
+
+        .pdf-info {
+            flex: 1;
+        }
+
+        .pdf-info h4 {
+            margin: 0;
+            color: var(--text-color);
+        }
+
+        .pdf-info small {
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .pdf-access-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 101;
+        }
+
+        .screenshot-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 101;
+        }
+
+        .screenshot-btn:hover {
+            background: #27ae60;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+        }
+
+        .pdf-access-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+        }
+
+        .student-profile-section {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: var(--secondary-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .student-profile-picture {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--hover-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .student-profile-picture .placeholder {
+            font-size: 48px;
+        }
+
+        .student-info {
+            flex: 1;
+        }
+
+        .student-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-item {
+            background: var(--hover-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .info-item h4 {
+            margin: 0;
+            color: var(--accent-color);
+            font-size: 14px;
+        }
+
+        .info-item p {
+            margin: 5px 0 0;
+            color: var(--text-color);
+            font-size: 16px;
+        }
+
+        .main-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-bar">
+        <div class="profile-section">
+            <div class="profile-picture">
+                <div class="placeholder">👤</div>
+                <!-- <img src="profile.jpg" alt="Profile Picture"> -->
+            </div>
+            <div class="dashboard-stats">
+                <div class="stat-item">
+                    <span>Courses:</span>
+                    <span class="stat-number">5</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-menu">
+            <a href="#">Home</a>
+            <a href="#">Courses</a>
+            <a href="#">Notes</a>
+            <a href="#">Settings</a>
+            <button class="logout-btn">Logout</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="student-profile-section">
+            <div class="student-profile-picture">
+                <div class="placeholder">👤</div>
+            </div>
+            <div class="student-info">
+                <div class="student-info-grid">
+                    <div class="info-item">
+                        <h4>Name</h4>
+                        <p>John Doe</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Student ID</h4>
+                        <p>2023001</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Branch</h4>
+                        <p>Computer Science</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Email</h4>
+                        <p>john.doe@example.com</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Phone</h4>
+                        <p>+1 234 567 8900</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="screenshot-btn">Capture Page</button>
+    <button class="pdf-access-btn">View Recent PDFs</button>
+
+    <div class="recent-pdfs">
+        <h3>Recently Viewed PDFs</h3>
+        <div class="pdf-card">
+            <div class="pdf-icon">📄</div>
+            <div class="pdf-info">
+                <h4>Data Structures Notes</h4>
+                <small>Viewed 2 hours ago</small>
+            </div>
+        </div>
+        <div class="pdf-card">
+            <div class="pdf-icon">📄</div>
+            <div class="pdf-info">
+                <h4>Operating Systems Syllabus</h4>
+                <small>Viewed 5 hours ago</small>
+            </div>
+        </div>
+        <div class="pdf-card">
+            <div class="pdf-icon">📄</div>
+            <div class="pdf-info">
+                <h4>Web Development Guide</h4>
+                <small>Viewed 1 day ago</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const pdfAccessBtn = document.querySelector('.pdf-access-btn');
+        const recentPdfs = document.querySelector('.recent-pdfs');
+
+        pdfAccessBtn.addEventListener('click', () => {
+            recentPdfs.style.transform = 'translateY(0)';
+            recentPdfs.style.opacity = '1';
+        });
+
+        recentPdfs.addEventListener('mouseleave', () => {
+            recentPdfs.style.transform = 'translateY(100%)';
+            recentPdfs.style.opacity = '0';
+        });
+
+        // Add screenshot functionality
+        const screenshotBtn = document.querySelector('.screenshot-btn');
+        
+        screenshotBtn.addEventListener('click', async () => {
+            try {
+                // Hide buttons temporarily
+                screenshotBtn.style.display = 'none';
+                pdfAccessBtn.style.display = 'none';
+                recentPdfs.style.display = 'none';
+
+                // Use html2canvas to capture the page
+                const canvas = await html2canvas(document.body, {
+                    scale: 2, // Higher quality
+                    logging: false,
+                    useCORS: true,
+                    allowTaint: true
+                });
+
+                // Convert canvas to image
+                const image = canvas.toDataURL('image/png');
+
+                // Create download link
+                const link = document.createElement('a');
+                link.download = 'dashboard-screenshot.png';
+                link.href = image;
+                link.click();
+
+                // Show buttons again
+                screenshotBtn.style.display = 'block';
+                pdfAccessBtn.style.display = 'block';
+                recentPdfs.style.display = 'block';
+            } catch (error) {
+                console.error('Error capturing screenshot:', error);
+                alert('Error capturing screenshot. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html> 
